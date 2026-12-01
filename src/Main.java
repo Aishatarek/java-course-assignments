@@ -4,35 +4,55 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
-        char[][] seats = new char[5][6];
-        for (int i = 0; i < seats.length; i++) {
-            for (int j = 0; j < seats[i].length; j++) {
-                seats[i][j] = 'O';
+        String[] students = new String[5];
+        int[][] grades = new int[5][3];
+        for (int i = 0; i < students.length; i++) {
+            System.out.println("Enter student name:");
+            students[i] = input.next();
+            System.out.println("grades are from 1 to 100:");
+
+            for (int j = 0; j < grades[i].length; j++) {
+                System.out.println("Enter grade for subject " + (j + 1) + ":");
+                int grade;
+                do {
+                    grade = input.nextInt();
+
+                    if (grade < 0 || grade > 100) {
+                        System.out.println("Invalid grade. Please enter a valid grade for subject " + (j + 1)+ ": ");
+                    }
+
+                } while (grade < 0 || grade > 100);
+                grades[i][j] = grade;
             }
         }
-        String[] movieNames = {"Superman","Avatar","Minecraft","Inside Out","F1"};
 
         int choice;
         do {
-            System.out.println("\n1. Display Seats");
-            System.out.println("2. Book Seat");
-            System.out.println("3. Cancel Booking");
-            System.out.println("4. Show all movies.");
-            System.out.println("5. Show number of available and booked seats");
+            System.out.println("\n1. Show All Students names");
+            System.out.println("2. Show all Students grades in each subject.");
+            System.out.println("3. Search Student by name.");
+            System.out.println("4. Count Passed Students");
             System.out.println("0. Exit\n");
+
          choice = input.nextInt();
 
     switch (choice) {
-        case 1 -> CinemaOperations.displaySeats(seats);
-        case 2 -> CinemaOperations.bookSeat(seats, input);
-        case 3 -> CinemaOperations.cancelSeat(seats, input);
-        case 4 -> CinemaOperations.displayMovies(movieNames);
-        case 5 -> CinemaOperations.countSeats(seats);
+        case 1 -> StudentsOperations.showStudentsNames(students);
+        case 2 -> StudentsOperations.showStudentsGrades(students,grades);
+        case 3 -> {
+            input.nextLine();
+
+            System.out.println("Enter student name:");
+            String searchName = input.nextLine();
+
+            StudentsOperations.searchStudent(searchName, students, grades);
+        }
+        case 4 -> StudentsOperations.countPassedStudents( students, grades);
         case 0 -> {
-            System.out.println("goodbye");
+            System.out.println("Goodbye");
             break;
         }
-        default -> System.out.print("Enter valid choise");
+        default -> System.out.print("Enter valid choice");
 
     }
 
